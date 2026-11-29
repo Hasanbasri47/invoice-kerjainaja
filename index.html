@@ -65,7 +65,8 @@ table.hist td,table.hist th{padding:6px 4px;border-bottom:1px solid var(--line);
 .stamp.l{color:var(--ok)}.stamp.b{color:#c0392b}
 .thx{background:var(--pur);color:#fff;text-align:center;padding:12px;font-weight:800;margin:0 120px;border-radius:20px 20px 0 0}
 @media(max-width:600px){.ih h1{font-size:28px}.tb,.ln{grid-template-columns:1fr 80px 34px 86px;font-size:11px}.lines,.tot,.ib{padding-left:16px;padding-right:16px;margin-left:0;margin-right:0}.tb{margin:-40px 10px 0}.ib{grid-template-columns:1fr}.thx{margin:0 30px}}
-@media print{body{background:#fff}header,.form,.noprint{display:none!important}.wrap{display:block;padding:0}#inv{box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@page{size:A4;margin:0}
+@media print{html,body{margin:0;background:#fff}header,.form,.noprint,#login{display:none!important}.wrap{display:block;padding:0;margin:0;max-width:none}#inv{box-shadow:none;border-radius:0;max-width:none;width:100%;margin:0;min-height:296mm;display:flex;flex-direction:column;background:#fbfaff}.lines{flex:1}.thx{margin:0;border-radius:0;padding:16px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -137,7 +138,7 @@ function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
 function init(){
   $("addSel").innerHTML=CAT.map((c,i)=>`<option value="${i}">${c[0]} – ${c[1]}</option>`).join("");
-  $("url").value=lsGet("scriptUrl")||"";
+  $("url").value=lsGet("scriptUrl")||"https://script.google.com/macros/s/AKfycbzmqIXku_5nGY6FHizpmqm18KnGpqMn8sccqbVRQYjb21ioVaW16chjuhChS9DEdtpt/exec";
   newInvoice();updConn();
 }
 function newInvoice(){
@@ -242,7 +243,7 @@ $("lgBtn").onclick=login;
 $("lgPass").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
 $("logout").onclick=()=>{try{sessionStorage.removeItem("pw")}catch(e){}PASS="";$("lgPass").value="";$("login").hidden=false};
 init();
-$("lgUrl").value=APP_URL||lsGet("scriptUrl")||"https://script.google.com/macros/s/AKfycbzmqIXku_5nGY6FHizpmqm18KnGpqMn8sccqbVRQYjb21ioVaW16chjuhChS9DEdtpt/exec";
+$("lgUrl").value=APP_URL||lsGet("scriptUrl")||"";
 if(APP_URL){$("lgUrlBox").hidden=true;$("urlBox").hidden=true}
 try{const pw=sessionStorage.getItem("pw");if(pw&&$("lgUrl").value){$("lgPass").value=pw;login()}}catch(e){}
 </script>
