@@ -240,7 +240,7 @@ $("lgBtn").onclick=login;
 $("lgPass").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
 $("logout").onclick=()=>{try{sessionStorage.removeItem("pw")}catch(e){}PASS="";$("lgPass").value="";$("login").hidden=false};
 init();
-$("lgUrl").value=lsGet("scriptUrl")||"https://script.google.com/macros/s/AKfycbxOtgbwaNzKv-kylUrSkGEov0a3KIFefBM_6RK08PFpDCLFIvtgh0cKLA8rgY05-6Di/exec";
+$("lgUrl").value=lsGet("scriptUrl")||"https://script.google.com/macros/s/AKfycbzmqIXku_5nGY6FHizpmqm18KnGpqMn8sccqbVRQYjb21ioVaW16chjuhChS9DEdtpt/exec";
 try{const pw=sessionStorage.getItem("pw");if(pw&&$("lgUrl").value){$("lgPass").value=pw;login()}}catch(e){}
 </script>
 </body>
