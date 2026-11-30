@@ -76,12 +76,13 @@ button:disabled{opacity:.6;cursor:wait}
   <div class="no" id="orderNo"></div>
   <p class="sub">Simpan nomor ini. Admin akan menghubungimu lewat WhatsApp untuk konfirmasi harga dan pembayaran.</p>
   <a class="btn big" id="waLink" target="_blank" rel="noopener" hidden>Konfirmasi lewat WhatsApp</a>
+  <p class="sub" style="margin:12px 0 0"><a id="cekLink" href="cek-status.html">Cek status pesanan ini</a></p>
   <div style="margin-top:10px"><button class="sec big" id="again" type="button">Buat pesanan baru</button></div>
 </div>
 </main>
 <script>
 // Isi dua baris ini: URL Web App Apps Script (berakhiran /exec) dan nomor WhatsApp admin (format 628xxxxxxxxxx)
-const APP_URL="https://script.google.com/macros/s/AKfycbyHCgGl3a_e1gE7tSiQF4Sx87wQ_sANKBQGLovUth5_WqJuh_AJB8tnBBva4Go2-oAy/exec";
+const APP_URL="https://script.google.com/macros/s/AKfycbwCVRoQm3p7PRPVbUHEcBl9BfR9xOfec3Akd8cC8jBnwTZAZsWP9b2Z2wsl-tm-zqBr/exec";
 const ADMIN_WA="6285137225921";
 
 const CAT=[
@@ -137,7 +138,7 @@ $("send").onclick=async()=>{
   $("send").disabled=true;$("send").textContent="Mengirim…";
   try{
     await fetch(APP_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
-    $("orderNo").textContent=order;
+    $("orderNo").textContent=order;$("cekLink").href="cek-status.html?id="+encodeURIComponent(order);
     if(ADMIN_WA){const t=`Halo KerjainAja, saya ${nama}. Saya baru mengirim pesanan nomor ${order} (${layanan}), batas waktu ${dl}. Mohon konfirmasinya.`;
       const a=$("waLink");a.href="https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent(t);a.hidden=false}
     $("formView").hidden=true;$("doneView").hidden=false;window.scrollTo(0,0);
