@@ -128,7 +128,7 @@ Via e-wallet (Dana, OVO, ShopeePay)
 </div>
 <script>
 // Tempel URL Web App (berakhiran /exec) di antara tanda kutip agar login cukup dengan kata sandi.
-const APP_URL="";
+const APP_URL="https://script.google.com/macros/s/AKfycbyW2f0VlCpwpDsoS7EPkQWQ_AO8mLwnwONODxjvbUGOia-6ECuoLfhn0I29x8yLCvpG/exec";
 // Katalog dari daftar harga: [kategori, nama, min, max, bisa prioritas, "mulai" saja]
 const CAT=[
 ["Tugas Sekolah","Tugas ringan",25000,40000,1],["Tugas Sekolah","Tugas sedang",40000,65000,1],["Tugas Sekolah","Tugas sulit/analisis",65000,100000,1],
@@ -148,7 +148,7 @@ function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
 function init(){
   $("addSel").innerHTML=CAT.map((c,i)=>`<option value="${i}">${c[0]} – ${c[1]}</option>`).join("");
-  $("url").value=lsGet("scriptUrl")||"";
+  $("url").value=lsGet("scriptUrl")||"https://script.google.com/macros/s/AKfycbyW2f0VlCpwpDsoS7EPkQWQ_AO8mLwnwONODxjvbUGOia-6ECuoLfhn0I29x8yLCvpG/exec";
   newInvoice();updConn();
 }
 function newInvoice(){
@@ -341,7 +341,7 @@ $("lgBtn").onclick=login;
 $("lgPass").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
 $("logout").onclick=()=>{try{sessionStorage.removeItem("pw")}catch(e){}PASS="";$("lgPass").value="";$("login").hidden=false};
 init();
-$("lgUrl").value=APP_URL||lsGet("scriptUrl")||"";
+$("lgUrl").value=APP_URL||lsGet("scriptUrl")||"https://script.google.com/macros/s/AKfycbyW2f0VlCpwpDsoS7EPkQWQ_AO8mLwnwONODxjvbUGOia-6ECuoLfhn0I29x8yLCvpG/exec";
 if(APP_URL){$("lgUrlBox").hidden=true;$("urlBox").hidden=true}
 try{const pw=sessionStorage.getItem("pw");if(pw&&$("lgUrl").value){$("lgPass").value=pw;login()}}catch(e){}
 </script>
