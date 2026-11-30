@@ -341,7 +341,7 @@ $("lgBtn").onclick=login;
 $("lgPass").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
 $("logout").onclick=()=>{try{sessionStorage.removeItem("pw")}catch(e){}PASS="";$("lgPass").value="";$("login").hidden=false};
 init();
-$("lgUrl").value=APP_URL||lsGet("scriptUrl")||"";
+$("lgUrl").value=APP_URL||lsGet("scriptUrl")||"https://script.google.com/macros/s/AKfycbxYqYdCoBPpgD-zyigPkyeu_q56v2BDO-NF8oLWT3Qlb8ARC7Pl4lsX3AjfUH_1GeXC/exec";
 if(APP_URL){$("lgUrlBox").hidden=true;$("urlBox").hidden=true}
 try{const pw=sessionStorage.getItem("pw");if(pw&&$("lgUrl").value){$("lgPass").value=pw;login()}}catch(e){}
 </script>
