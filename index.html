@@ -65,8 +65,8 @@ table.hist td,table.hist th{padding:6px 4px;border-bottom:1px solid var(--line);
 .stamp.l{color:var(--ok)}.stamp.b{color:#c0392b}
 .thx{background:var(--pur);color:#fff;text-align:center;padding:12px;font-weight:800;margin:0 120px;border-radius:20px 20px 0 0}
 @media(max-width:600px){.ih h1{font-size:28px}.tb,.ln{grid-template-columns:1fr 80px 34px 86px;font-size:11px}.lines,.tot,.ib{padding-left:16px;padding-right:16px;margin-left:0;margin-right:0}.tb{margin:-40px 10px 0}.ib{grid-template-columns:1fr}.thx{margin:0 30px}}
-@page{size:A4;margin:0}
-@media print{html,body{margin:0;background:#fff}header,.form,.noprint,#login{display:none!important}.wrap{display:block;padding:0;margin:0;max-width:none}#inv{box-shadow:none;border-radius:0;max-width:none;width:100%;margin:0;min-height:296mm;display:flex;flex-direction:column;background:#fbfaff}.lines{flex:1}.thx{margin:0;border-radius:0;padding:16px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@page{margin:0}
+@media print{html,body{margin:0;background:#fff}header,.form,.noprint,#login{display:none!important}.wrap{display:block;padding:0;margin:0;max-width:none}#inv{box-shadow:none;border-radius:0;width:760px;max-width:none;margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -192,7 +192,16 @@ $("items").addEventListener("input",e=>{
 $("items").addEventListener("click",e=>{const d=e.target.dataset.del;if(d){items=items.filter(i=>i.id!=d);render()}});
 document.querySelector(".form").addEventListener("input",e=>{if(!e.target.closest("#items")&&e.target.id!=="url")renderInvoice()});
 $("url").addEventListener("change",()=>{lsSet("scriptUrl",$("url").value.trim());updConn()});
-$("print").onclick=()=>window.print();
+$("print").onclick=()=>{
+  // Ukuran kertas PDF disesuaikan dengan lebar dan tinggi invoice
+  const inv=$("inv"),keep=inv.style.cssText;
+  inv.style.cssText="width:760px;max-width:none;position:absolute;left:-9999px;top:0;margin:0";
+  const h=Math.ceil(inv.getBoundingClientRect().height)+1;
+  inv.style.cssText=keep;
+  let st=$("pgSize");if(!st){st=document.createElement("style");st.id="pgSize";document.head.appendChild(st)}
+  st.textContent="@page{size:760px "+h+"px;margin:0}";
+  window.print();
+};
 $("new").onclick=newInvoice;
 
 $("save").onclick=async()=>{
